@@ -97,12 +97,14 @@ func (g *GameSpySession) handleGetGamemode(command common.GameSpyCommand) {
 		minutes int
 	)
 
-	diff := lastGamemodeData.EndTime.Sub(time.Now())
+	diff := lastGamemodeData.StartTime.Sub(time.Now())
 	minutes = int(diff.Minutes())
 
 	isactive := 0
 	if lastGamemodeData.IsActive {
 		isactive = 1
+		diff = lastGamemodeData.EndTime.Sub(time.Now())
+		minutes = int(diff.Minutes())
 	}
 
 	iscustom := 0
